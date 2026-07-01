@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Психологическая помощь | Анонимные консультации</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-brain"></i> MindCare
+            </div>
+            <ul class="nav-links">
+                <li><a href="#quiz"><i class="fas fa-clipboard-list"></i> Анкета</a></li>
+                <li><a href="#specialists"><i class="fas fa-user-md"></i> Специалисты</a></li>
+                <li><a href="#schedule"><i class="far fa-calendar-alt"></i> Расписание</a></li>
+                <li><a href="#chat"><i class="fas fa-comment-dots"></i> Чат</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <section class="section" id="quiz">
+            <div class="section-content">
+                <div class="section-title">
+                    <i class="fas fa-clipboard-list"></i> Подбор специалиста
+                </div>
+                <p class="section-subtitle">Ответьте на несколько вопросов, и мы подберём идеального психолога для вас</p>
+                
+                <div class="card">
+                    <div class="quiz-grid">
+                        <div class="question-block" id="questionBlock1">
+                            <div class="question-label">
+                                <i class="fas fa-question-circle"></i> Что вас беспокоит?
+                            </div>
+                            <div class="options" id="q1">
+                                <span class="option-btn" data-value="anxiety">Тревога</span>
+                                <span class="option-btn" data-value="depression">Апатия</span>
+                                <span class="option-btn" data-value="relations">Отношения</span>
+                                <span class="option-btn" data-value="career">Карьера</span>
+                            </div>
+                        </div>
+                        <div class="question-block" id="questionBlock2">
+                            <div class="question-label">
+                                <i class="fas fa-video"></i> Предпочитаемый формат?
+                            </div>
+                            <div class="options" id="q2">
+                                <span class="option-btn" data-value="chat">Чат</span>
+                                <span class="option-btn" data-value="video">Видео</span>
+                                <span class="option-btn" data-value="audio">Аудио</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="btn-center">
+                        <button class="primary-btn" id="findSpecialistBtn">
+                            <i class="fas fa-search"></i> Найти психолога
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="specialists">
+            <div class="section-content">
+                <div class="section-title">
+                    <i class="fas fa-user-md"></i> Наши специалисты
+                </div>
+                <p class="section-subtitle">Опытные психологи с проверенной квалификацией</p>
+                
+                <div class="specialists-grid" id="specialistList">
+                </div>
+                <div class="highlight-text" id="noResults" style="display: none;">
+                    <i class="fas fa-info-circle"></i> Специалисты под ваш запрос не найдены. Попробуйте изменить критерии в анкете.
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="schedule">
+            <div class="section-content">
+                <div class="section-title">
+                    <i class="far fa-calendar-alt"></i> Расписание консультаций
+                </div>
+                <p class="section-subtitle">Выберите удобное время для сеанса</p>
+                
+                <div class="card">
+                    <div class="schedule-wrapper">
+                        <div class="date-column" id="dateColumn">
+                            <span class="date-btn active">Сегодня, 15 окт</span>
+                            <span class="date-btn">Завтра, 16 окт</span>
+                            <span class="date-btn">17 окт, ср</span>
+                            <span class="date-btn">18 окт, чт</span>
+                        </div>
+                        <div class="schedule-grid" id="scheduleGrid">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="chat">
+            <div class="section-content">
+                <div class="section-title">
+                    <i class="fas fa-comment-dots"></i> Анонимный чат
+                </div>
+                <p class="section-subtitle">Общайтесь конфиденциально — все данные зашифрованы</p>
+                
+                <div class="card chat-card">
+                    <div class="chat-container">
+                        <div class="chat-sidebar">
+                            <h3><i class="fas fa-users"></i> Контакты</h3>
+                            <div id="contactList">
+                                <div class="chat-contact active" data-id="0" data-name="Психолог платформы">
+                                    <div class="contact-avatar">
+                                        <img src="https://i.pravatar.cc/40?img=68" alt="Дежурный психолог">
+                                    </div>
+                                    <div class="contact-name">Дежурный психолог</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-main">
+                            <div class="chat-header">
+                                <div class="chat-header-avatar">
+                                    <img src="https://i.pravatar.cc/35?img=68" alt="Аватар">
+                                </div>
+                                <span class="chat-header-name" id="chatHeaderName">Дежурный психолог</span>
+                                <span class="anonymous-badge"><i class="fas fa-shield-alt"></i> Шифрование E2E</span>
+                            </div>
+                            <div class="messages" id="chatMessages">
+                                <div class="msg received">Здравствуйте! Я ваш психолог. Как я могу к вам обращаться?</div>
+                                <div class="msg sent">Можно просто Гость</div>
+                                <div class="msg received">Хорошо, Гость. Расскажите, что привело вас сегодня?</div>
+                            </div>
+                            <div class="chat-input-area">
+                                <input type="text" class="chat-input" id="chatInput" placeholder="Введите сообщение...">
+                                <button class="send-btn" id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 MindCare — Платформа психологической поддержки</p>
+        <p class="footer-sub">Конфиденциальность и безопасность — наш приоритет</p>
+    </div>
+
+    <script>
+        (function() {
+
+            const specialists = [
+                { 
+                    id: 1, 
+                    name: "Анна Соколова", 
+                    specialty: "КПТ, тревожные расстройства", 
+                    rating: 4.9, 
+                    tags: ["anxiety", "depression", "chat"], 
+                    tagNames: ["Тревога", "Депрессия", "Чат"],
+                    avatar: "https://i.pravatar.cc/80?img=47"
+                },
+                { 
+                    id: 2, 
+                    name: "Максим Лебедев", 
+                    specialty: "Семейная терапия, отношения", 
+                    rating: 4.8, 
+                    tags: ["relations", "video", "audio"], 
+                    tagNames: ["Отношения", "Видео", "Аудио"],
+                    avatar: "https://i.pravatar.cc/80?img=12"
+                },
+                { 
+                    id: 3, 
+                    name: "Елена Волкова", 
+                    specialty: "Карьерный коучинг, выгорание", 
+                    rating: 4.7, 
+                    tags: ["career", "chat", "video"], 
+                    tagNames: ["Карьера", "Чат", "Видео"],
+                    avatar: "https://i.pravatar.cc/80?img=5"
+                },
+                { 
+                    id: 4, 
+                    name: "Дмитрий Разумов", 
+                    specialty: "Гештальт-терапия, депрессия", 
+                    rating: 4.9, 
+                    tags: ["depression", "anxiety", "audio"], 
+                    tagNames: ["Депрессия", "Тревога", "Аудио"],
+                    avatar: "https://i.pravatar.cc/80?img=53"
+                }
+            ];
+
+            let selectedSpecialistForChat = null;
+            let currentChatSpecialist = "Дежурный психолог";
+
+            function showAlert(title, message) {
+                alert(title + '\n\n' + message);
+            }
+
+            function shakeElement(element) {
+                element.classList.add('error');
+                setTimeout(() => element.classList.remove('error'), 600);
+            }
+
+            function renderSpecialists(filterTags = []) {
+                const container = document.getElementById('specialistList');
+                const noResults = document.getElementById('noResults');
+                if (!container) return;
+                
+                let filtered = specialists;
+                if (filterTags.length > 0) {
+                    filtered = specialists.filter(s => 
+                        filterTags.some(tag => s.tags.includes(tag))
+                    );
+                }
+                
+                if (filtered.length === 0) {
+                    container.innerHTML = '';
+                    noResults.style.display = 'block';
+                    return;
+                }
+                
+                noResults.style.display = 'none';
+                container.innerHTML = filtered.map(s => `
+                    <div class="specialist-card">
+                        <div class="avatar-large">
+                            <img src="${s.avatar}" alt="${s.name}">
+                        </div>
+                        <div class="specialist-name">${s.name}</div>
+                        <div class="specialist-specialty">${s.specialty}</div>
+                        <div class="stars">
+                            ${Array(Math.floor(s.rating)).fill('<i class="fas fa-star"></i>').join('')}
+                            ${s.rating % 1 !== 0 ? '<i class="fas fa-star-half-alt"></i>' : ''}
+                            <span style="color: #5c4a3a; margin-left: 5px;">${s.rating}</span>
+                        </div>
+                        <div class="tags">
+                            ${s.tagNames.slice(0, 3).map(t => `<span class="badge">${t}</span>`).join('')}
+                        </div>
+                        <button class="book-btn" data-id="${s.id}" data-name="${s.name}">
+                            <i class="fas fa-calendar-check"></i> Записаться
+                        </button>
+                    </div>
+                `).join('');
+
+                document.querySelectorAll('.book-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const specId = parseInt(this.dataset.id);
+                        const specName = this.dataset.name;
+                        selectedSpecialistForChat = specId;
+                        currentChatSpecialist = specName;
+                        
+                        const messagesDiv = document.getElementById('chatMessages');
+                        messagesDiv.innerHTML = `
+                            <div class="msg received">Добрый день! Я ${specName}. Вы записаны на консультацию. Можем начать в анонимном режиме.</div>
+                        `;
+                        
+                        updateChatHeader(specId, specName);
+                        updateContactList(specId, specName);
+                        
+                        document.getElementById('chat').scrollIntoView({ behavior: 'smooth' });
+                        
+                        setTimeout(() => {
+                            document.getElementById('chatInput')?.focus();
+                        }, 500);
+                        
+                        showAlert('Запись оформлена', 'Вы записаны к специалисту ' + specName + '. Чат активирован.');
+                    });
+                });
+            }
+
+            function updateChatHeader(specId, specName) {
+                const headerName = document.getElementById('chatHeaderName');
+                const headerAvatar = document.querySelector('.chat-header-avatar');
+                
+                headerName.textContent = specName;
+                
+                const specialist = specialists.find(s => s.id === specId);
+                if (specialist && specialist.avatar) {
+                    headerAvatar.innerHTML = `<img src="${specialist.avatar}" alt="${specName}">`;
+                } else {
+                    headerAvatar.innerHTML = '<img src="https://i.pravatar.cc/35?img=68" alt="Аватар">';
+                }
+            }
+
+            function updateContactList(specId, specName) {
+                const contactList = document.getElementById('contactList');
+                const existing = contactList.querySelector(`[data-id="${specId}"]`);
+                
+                if (!existing && specId > 0) {
+                    const specialist = specialists.find(s => s.id === specId);
+                    const newContact = document.createElement('div');
+                    newContact.className = 'chat-contact';
+                    newContact.dataset.id = specId;
+                    newContact.dataset.name = specName;
+                    newContact.innerHTML = `
+                        <div class="contact-avatar">
+                            <img src="${specialist.avatar}" alt="${specName}">
+                        </div>
+                        <div class="contact-name">${specName}</div>
+                    `;
+                    
+                    newContact.addEventListener('click', function() {
+                        document.querySelectorAll('.chat-contact').forEach(c => c.classList.remove('active'));
+                        this.classList.add('active');
+                        const contactName = this.dataset.name;
+                        const contactId = parseInt(this.dataset.id);
+                        currentChatSpecialist = contactName;
+                        selectedSpecialistForChat = contactId;
+                        updateChatHeader(contactId, contactName);
+                        
+                        const messagesDiv = document.getElementById('chatMessages');
+                        messagesDiv.innerHTML = `
+                            <div class="msg received">Добрый день! Я ${contactName}. Продолжим нашу беседу.</div>
+                        `;
+                    });
+                    
+                    contactList.appendChild(newContact);
+                }
+                
+                document.querySelectorAll('.chat-contact').forEach(c => c.classList.remove('active'));
+                const target = contactList.querySelector(`[data-id="${specId}"]`);
+                if (target) target.classList.add('active');
+            }
+
+            function renderSchedule() {
+                const grid = document.getElementById('scheduleGrid');
+                if (!grid) return;
+                const times = ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"];
+                const bookedSlots = ["11:00", "14:00", "16:00"];
+                
+                grid.innerHTML = times.map(time => {
+                    const isBooked = bookedSlots.includes(time);
+                    return `<div class="time-slot ${isBooked ? 'booked' : ''}">${time}</div>`;
+                }).join('');
+
+                document.querySelectorAll('.time-slot:not(.booked)').forEach(slot => {
+                    slot.addEventListener('click', function() {
+                        if (!selectedSpecialistForChat) {
+                            showAlert('Сначала выберите специалиста', 'Пожалуйста, перейдите в раздел «Специалисты» и запишитесь на приём.');
+                            document.getElementById('specialists').scrollIntoView({ behavior: 'smooth' });
+                            return;
+                        }
+                        const time = this.textContent;
+                        const messagesDiv = document.getElementById('chatMessages');
+                        messagesDiv.innerHTML += `<div class="msg received">Подтверждаю запись на ${time}. Жду вас в это время.</div>`;
+                        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                        document.getElementById('chat').scrollIntoView({ behavior: 'smooth' });
+                        showAlert('Время подтверждено', 'Запись на ' + time + ' принята. Подтверждение отправлено в чат.');
+                    });
+                });
+            }
+
+            function setupQuiz() {
+                document.querySelectorAll('.options').forEach(group => {
+                    group.addEventListener('click', (e) => {
+                        if (e.target.classList.contains('option-btn')) {
+                            group.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('selected'));
+                            e.target.classList.add('selected');
+                        }
+                    });
+                });
+
+                document.getElementById('findSpecialistBtn').addEventListener('click', () => {
+                    const q1Selected = document.querySelector('#q1 .option-btn.selected');
+                    const q2Selected = document.querySelector('#q2 .option-btn.selected');
+                    const block1 = document.getElementById('questionBlock1');
+                    const block2 = document.getElementById('questionBlock2');
+                    
+                    let hasError = false;
+                    
+                    if (!q1Selected) {
+                        shakeElement(block1);
+                        hasError = true;
+                    }
+                    
+                    if (!q2Selected) {
+                        shakeElement(block2);
+                        hasError = true;
+                    }
+                    
+                    if (hasError) {
+                        let missingFields = [];
+                        if (!q1Selected) missingFields.push('«Что вас беспокоит?»');
+                        if (!q2Selected) missingFields.push('«Предпочитаемый формат»');
+                        
+                        showAlert('Заполните все поля', 'Пожалуйста, выберите ответы в полях: ' + missingFields.join(' и ') + '.');
+                        return;
+                    }
+                    
+                    const tags = [q1Selected.dataset.value, q2Selected.dataset.value];
+                    renderSpecialists(tags);
+                    document.getElementById('specialists').scrollIntoView({ behavior: 'smooth' });
+                    showAlert('Поиск выполнен', 'Специалисты отфильтрованы по вашим критериям.');
+                });
+            }
+
+            function setupChat() {
+                const sendBtn = document.getElementById('sendChatBtn');
+                const chatInput = document.getElementById('chatInput');
+                const messagesDiv = document.getElementById('chatMessages');
+
+                function sendMessage() {
+                    const text = chatInput.value.trim();
+                    if (text === '') {
+                        showAlert('Пустое сообщение', 'Пожалуйста, введите текст перед отправкой.');
+                        return;
+                    }
+                    
+                    messagesDiv.innerHTML += `<div class="msg sent">${text}</div>`;
+                    chatInput.value = '';
+                    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                    
+                    setTimeout(() => {
+                        let reply = "Спасибо, что поделились. Продолжайте, я слушаю.";
+                        if (text.toLowerCase().includes('тревог')) reply = "Понимаю вашу тревогу. Давайте попробуем технику дыхания.";
+                        else if (text.toLowerCase().includes('спасибо')) reply = "Пожалуйста! Мы на верном пути.";
+                        else if (text.toLowerCase().includes('грустн') || text.toLowerCase().includes('тоск')) reply = "Это нормально испытывать такие чувства. Расскажите подробнее, что вызвало это состояние.";
+                        messagesDiv.innerHTML += `<div class="msg received">${reply}</div>`;
+                        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                    }, 1500);
+                }
+
+                sendBtn.addEventListener('click', sendMessage);
+                chatInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') sendMessage();
+                });
+            }
+
+            document.querySelectorAll('.date-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.date-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    renderSchedule();
+                });
+            });
+
+            document.querySelectorAll('.chat-contact').forEach(contact => {
+                contact.addEventListener('click', function() {
+                    document.querySelectorAll('.chat-contact').forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    currentChatSpecialist = this.dataset.name;
+                    document.getElementById('chatHeaderName').textContent = this.dataset.name;
+                });
+            });
+
+            renderSpecialists();
+            renderSchedule();
+            setupQuiz();
+            setupChat();
+        })();
+    </script>
+</body>
+</html>
